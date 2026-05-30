@@ -1,0 +1,25 @@
+# Build
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio
+.vs/
+*.rsuser
+
+# NuGet (mantém packages.config, ignora os binários baixados)
+packages/*/
+!packages/repositories.config
+
+# Banco de dados gerado em tempo de execução
+*.db
+*.db-shm
+*.db-wal
+
+# Arquivos temporários
+*.tmp
+*.temp
+Thumbs.db

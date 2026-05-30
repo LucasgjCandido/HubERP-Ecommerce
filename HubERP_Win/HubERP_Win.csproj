@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D2E3F4A5-B6C7-8901-BCDE-F12345678901}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>HubERP_Win</RootNamespace>
+    <AssemblyName>HubERP_Win</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Data.SQLite, Version=1.0.118.0, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=MSIL">
+      <HintPath>..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.118.0\lib\net46\System.Data.SQLite.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controles\ProdutosUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controles\ProdutosUC.Designer.cs">
+      <DependentUpon>ProdutosUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\PedidosUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controles\PedidosUC.Designer.cs">
+      <DependentUpon>PedidosUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\VendasUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controles\VendasUC.Designer.cs">
+      <DependentUpon>VendasUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controles\FinanceiroUC.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controles\FinanceiroUC.Designer.cs">
+      <DependentUpon>FinanceiroUC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\MLAuthForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\MLAuthForm.Designer.cs">
+      <DependentUpon>MLAuthForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\MLConfigForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\MLConfigForm.Designer.cs">
+      <DependentUpon>MLConfigForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Formularios\ProdutoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Formularios\ProdutoForm.Designer.cs">
+      <DependentUpon>ProdutoForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LoginForm.Designer.cs">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Tema\Cores.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\HubERP_Negocio\HubERP_Negocio.csproj">
+      <Project>{C1D2E3F4-A5B6-7890-ABCD-EF1234567890}</Project>
+      <Name>HubERP_Negocio</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- Copia SQLite.Interop.dll nativa (x86/x64) para o diretório de saída -->
+  <Target Name="CopySQLiteInterop" AfterTargets="Build">
+    <ItemGroup>
+      <SQLiteInteropX64 Include="..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.118.0\build\net46\x64\SQLite.Interop.dll" />
+      <SQLiteInteropX86 Include="..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.118.0\build\net46\x86\SQLite.Interop.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(SQLiteInteropX64)" DestinationFolder="$(OutputPath)x64\" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(SQLiteInteropX86)" DestinationFolder="$(OutputPath)x86\" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
